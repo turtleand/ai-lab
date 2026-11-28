@@ -287,7 +287,7 @@ export const beginnerTopics: BeginnerTopic[] = [
     whyItMatters:
       'Real work is not always clean text. Voice and images can reduce friction, especially when you are mobile, tired, or dealing with visual material.',
     safeExample:
-      'Send a screenshot of a public error message and ask for a plain-language explanation, with no account details visible.',
+      'Try voice typing in a blank TextEdit document. Download Handy from handy.computer, open it, allow Microphone and Accessibility, then hold your chosen shortcut, say one sentence, and release. Check the words before sharing them.',
     firstMoves: [
       'Choose the input that matches the task.',
       'Remove private details from images or audio.',
@@ -1149,7 +1149,7 @@ export const beginnerTopicsEs: BeginnerTopic[] = [
     whyItMatters:
       'El trabajo real no siempre viene como texto limpio. Voz e imágenes bajan fricción, sobre todo en mobile, cansancio o material visual.',
     safeExample:
-      'Mandá una captura de un error público y pedí una explicación simple, sin datos de cuenta visibles.',
+      'Probá dictar en un documento vacío de TextEdit. Descargá Handy desde handy.computer, abrilo, habilitá Micrófono y Accesibilidad, mantené apretado el atajo que elegiste, decí una frase y soltalo. Revisá las palabras antes de compartirlas.',
     firstMoves: [
       'Elegí el input que encaja con la tarea.',
       'Sacá detalles privados de imágenes o audio.',
