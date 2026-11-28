@@ -260,7 +260,7 @@ Multimodal AI can work with more than text. It may listen to audio, inspect an i
 
 Why it matters: Real work is not always clean text. Voice and images can reduce friction, especially when you are mobile, tired, or dealing with visual material.
 
-Small safe example: Send a screenshot of a public error message and ask for a plain-language explanation, with no account details visible.
+Small safe example: Try voice typing in a blank TextEdit document. Download Handy from handy.computer, open it, allow Microphone and Accessibility, then hold your chosen shortcut, say one sentence, and release. Check the words before sharing them.
 
 First moves:
 - Choose the input that matches the task.
@@ -1078,7 +1078,7 @@ La IA multimodal puede trabajar con más que texto. Puede escuchar audio, mirar 
 
 Why it matters: El trabajo real no siempre viene como texto limpio. Voz e imágenes bajan fricción, sobre todo en mobile, cansancio o material visual.
 
-Small safe example: Mandá una captura de un error público y pedí una explicación simple, sin datos de cuenta visibles.
+Small safe example: Probá dictar en un documento vacío de TextEdit. Descargá Handy desde handy.computer, abrilo, habilitá Micrófono y Accesibilidad, mantené apretado el atajo que elegiste, decí una frase y soltalo. Revisá las palabras antes de compartirlas.
 
 First moves:
 - Elegí el input que encaja con la tarea.
@@ -2978,6 +2978,18 @@ Module: Module 1: AI Power User
 ## The problem
 
 Typing is the default way people interact with AI. But typing is slow, requires your hands, and doesn't work when you're walking, driving, or away from a keyboard. Voice input and audio output transform AI from a desk tool into something that works with your life.
+
+---
+
+## Handy: local dictation on your Mac
+
+Handy is a free, open-source alternative to Wispr Flow if all you want is to speak instead of type. After the first model download, speech recognition can run on your Mac without sending audio to the cloud.
+
+1. Go to [Handy's official download page](https://handy.computer/download). Choose **Apple Silicon** for an M-series Mac or **Intel** for an Intel Mac. Open the downloaded file and drag Handy into **Applications**.
+2. Open Handy. Allow **Microphone** so it can hear you and **Accessibility** so it can paste what you said. If prompted, download a speech model.
+3. Choose a shortcut in Handy’s **Settings**. Click inside a new TextEdit document, hold the shortcut, say “This is my first Handy test,” and release. Read what appeared before using it in a message or prompt.
+
+**My take:** Try it if you want simple, offline dictation. Keep online post-processing off if you want the workflow to stay local. If you paste the result into an online app, that app can still receive the text.
 
 ---
 
