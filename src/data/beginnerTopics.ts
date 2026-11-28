@@ -114,6 +114,35 @@ export const beginnerTopics: BeginnerTopic[] = [
     order: 3
   },
   {
+    slug: 'codex-1password',
+    technicalSlug: 'codex-1password',
+    title: 'Can a tool use a secret without saying it?',
+    shortTitle: 'What the tool tells Codex',
+    module: 'Module 0: Fast Track Setup',
+    moduleSlug: 'module-0',
+    moduleTitle: 'Start safely',
+    summary:
+      'Follow a task title from Focus Time to Codex and see why asking for a status can keep a credential out of the reply.',
+    plainMeaning:
+      'Codex can ask another program to look up a task. That program can use a sign-in token, a temporary credential that proves you signed in. The program chooses which details to send back.',
+    whyItMatters:
+      'A task title is enough to answer a question about what to work on. Putting a sign-in token in the answer would give whoever sees it a credential they could use.',
+    safeExample:
+      'Imagine that a practice tool recognizes the made-up word paper-moon. It replies yes. Someone reading only that reply learns that the word matched. They would need another source to learn the word itself.',
+    firstMoves: [
+      'Pick one detail you want back, such as a task title.',
+      'Identify the program that needs permission to look it up.',
+      'Try the full lesson with the made-up word. Compare the reply that says yes with the reply that prints the word.'
+    ],
+    commonMistake:
+      'A successful lookup can look like proof that the model received the token. The title alone tells you only that the tool was able to fetch it.',
+    guardrails: [
+      'Keep real credentials out of task descriptions. A tool may send the whole description back.',
+      'Practice with the invented word. It is safe to show in a prompt or a tool result.'
+    ],
+    order: 3.5
+  },
+  {
     slug: 'running-inference-locally',
     technicalSlug: 'running-inference-locally',
     title: 'Running AI locally, for beginners',
@@ -974,6 +1003,35 @@ export const beginnerTopicsEs: BeginnerTopic[] = [
       'Tratálos secretos filtrados como comprometidos.'
     ],
     order: 3
+  },
+  {
+    slug: 'codex-1password',
+    technicalSlug: 'codex-1password',
+    title: '¿Puede una herramienta usar un secreto sin decirlo?',
+    shortTitle: 'Qué le cuenta la herramienta a Codex',
+    module: 'Module 0: Fast Track Setup',
+    moduleSlug: 'module-0',
+    moduleTitle: 'Empezar con seguridad',
+    summary:
+      'Seguí el título de una tarea desde Focus Time hasta Codex y descubrí cómo pedir una confirmación puede mantener una credencial fuera de la respuesta.',
+    plainMeaning:
+      'Codex puede pedirle a otro programa que busque una tarea. Ese programa puede usar un token de sesión, una credencial temporal que demuestra que iniciaste sesión. El programa elige qué datos devuelve.',
+    whyItMatters:
+      'El título de la tarea alcanza para contestar en qué te conviene trabajar. Si la respuesta incluyera el token de sesión, quien lo viera tendría una credencial que podría usar.',
+    safeExample:
+      'Imaginá que una herramienta de prueba reconoce la palabra inventada paper-moon. Responde yes. Quien lea solo esa respuesta sabrá que la palabra coincidió. Para conocer la palabra, necesitaría otra fuente.',
+    firstMoves: [
+      'Elegí qué dato querés recibir, por ejemplo, el título de una tarea.',
+      'Identificá qué programa necesita permiso para buscarlo.',
+      'Probá la lección completa con la palabra inventada. Compará la respuesta que dice yes con la que imprime la palabra.'
+    ],
+    commonMistake:
+      'Podés pensar que, si la consulta salió bien, el modelo recibió el token. Ver el título solo demuestra que la herramienta pudo buscarlo.',
+    guardrails: [
+      'Evitá pegar credenciales en las descripciones de las tareas. Una herramienta puede devolver la descripción completa.',
+      'Practicá con la palabra inventada. Podés mostrarla en un prompt o en la respuesta de una herramienta.'
+    ],
+    order: 3.5
   },
   {
     slug: 'running-inference-locally',

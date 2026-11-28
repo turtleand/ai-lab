@@ -100,6 +100,33 @@ Go deeper: https://lab.turtleand.com/topics/access-secrets/
 
 ---
 
+# Can a tool use a secret without saying it?
+
+Route: https://lab.turtleand.com/beginners/topics/codex-1password/
+
+Based on: https://lab.turtleand.com/topics/codex-1password/
+
+Codex can ask another program to look up a task. That program can use a sign-in token, a temporary credential that proves you signed in. The program chooses which details to send back.
+
+Why it matters: A task title is enough to answer a question about what to work on. Putting a sign-in token in the answer would give whoever sees it a credential they could use.
+
+Small safe example: Imagine that a practice tool recognizes the made-up word paper-moon. It replies yes. Someone reading only that reply learns that the word matched. They would need another source to learn the word itself.
+
+First moves:
+- Pick one detail you want back, such as a task title.
+- Identify the program that needs permission to look it up.
+- Try the full lesson with the made-up word. Compare the reply that says yes with the reply that prints the word.
+
+Common mistake: A successful lookup can look like proof that the model received the token. The title alone tells you only that the tool was able to fetch it.
+
+Guardrails:
+- Keep real credentials out of task descriptions. A tool may send the whole description back.
+- Practice with the invented word. It is safe to show in a prompt or a tool result.
+
+Go deeper: https://lab.turtleand.com/topics/codex-1password/
+
+---
+
 # Running AI locally, for beginners
 
 Route: https://lab.turtleand.com/beginners/topics/running-inference-locally/
@@ -915,6 +942,33 @@ Guardrails:
 - Tratálos secretos filtrados como comprometidos.
 
 Go deeper: https://lab.turtleand.com/es/topics/access-secrets/
+
+---
+
+# ¿Puede una herramienta usar un secreto sin decirlo?
+
+Route: https://lab.turtleand.com/es/beginners/topics/codex-1password/
+
+Based on: https://lab.turtleand.com/es/topics/codex-1password/
+
+Codex puede pedirle a otro programa que busque una tarea. Ese programa puede usar un token de sesión, una credencial temporal que demuestra que iniciaste sesión. El programa elige qué datos devuelve.
+
+Why it matters: El título de la tarea alcanza para contestar en qué te conviene trabajar. Si la respuesta incluyera el token de sesión, quien lo viera tendría una credencial que podría usar.
+
+Small safe example: Imaginá que una herramienta de prueba reconoce la palabra inventada paper-moon. Responde yes. Quien lea solo esa respuesta sabrá que la palabra coincidió. Para conocer la palabra, necesitaría otra fuente.
+
+First moves:
+- Elegí qué dato querés recibir, por ejemplo, el título de una tarea.
+- Identificá qué programa necesita permiso para buscarlo.
+- Probá la lección completa con la palabra inventada. Compará la respuesta que dice yes con la que imprime la palabra.
+
+Common mistake: Podés pensar que, si la consulta salió bien, el modelo recibió el token. Ver el título solo demuestra que la herramienta pudo buscarlo.
+
+Guardrails:
+- Evitá pegar credenciales en las descripciones de las tareas. Una herramienta puede devolver la descripción completa.
+- Practicá con la palabra inventada. Podés mostrarla en un prompt o en la respuesta de una herramienta.
+
+Go deeper: https://lab.turtleand.com/es/topics/codex-1password/
 
 ---
 
@@ -1787,6 +1841,67 @@ Before adding a new service to your AI workflow:
 
 - [systemd Environment directives](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#Environment) — official docs on service environment variables
 - [12-Factor App: Config](https://12factor.net/config) — environment-based configuration principles
+
+---
+
+# When Codex uses 1Password, who sees the secret?
+
+Module: Module 0: Fast Track Setup
+
+Suppose you ask Codex for the title of a task in Focus Time. The tool needs permission to read the task. The model needs the title to answer you. To see where a secret could enter the conversation, follow the request on the way out and the tool result on the way back.
+
+## One task lookup in Focus Time
+
+1. **Codex asks for a task by reference.** Focus Time’s checked-in configuration starts a local Model Context Protocol (MCP) server with `npm run --silent mcp`. This is a program that exchanges tool requests and replies with Codex over standard input and output. [OpenAI’s MCP guide](https://developers.openai.com/codex/mcp/)
+2. **The server makes the authenticated request.** The project URL (`PUBLIC_SUPABASE_URL`) tells the app where to connect. The publishable key (`PUBLIC_SUPABASE_PUBLISHABLE_KEY`) identifies the application and is designed for browser use. When the user signs in through the browser, the Focus login helper exchanges a code for a Supabase session. The server reads that session from a local SQLite database restricted to the OS user. It can use the refresh token to renew the session and supplies the access token to its Supabase client. The project’s row-level security policies scope the records a signed-in user can read. [Supabase’s guide to API keys](https://supabase.com/docs/guides/getting-started/api-keys)
+3. **The task comes back.** The `get_task` handler selects task fields, including the title and description, and returns them as an MCP result. The access token goes to Supabase to authorize the request. The title and description go to Codex to answer the question. A password pasted into a task description would travel back as ordinary task text.
+
+The Focus launcher and sign-in code establish this session flow. They show no 1Password lookup. A developer could add a separate launcher on their machine. The checked-in files establish neither that choice nor what a particular model invocation received or a logging service retained.
+
+## Where 1Password would fit
+
+Consider a different local tool that needs a private API key. Its launcher can give 1Password CLI an `op://` reference identifying a field. The reference can reveal vault and item names, so keep a real one out of a shared example. With permission to read that field, `op run` resolves the reference on the computer running the CLI and starts the tool with the value in its environment. The tool can read it while it runs. Programs it starts can inherit it too. The calling shell keeps its previous environment. Wrapping just the tool keeps the scope narrower than starting the entire Codex process under the same wrapper. [1Password secret references](https://developer.1password.com/docs/cli/secret-references/) · [1Password’s `op run` reference](https://developer.1password.com/docs/cli/reference/commands/run/)
+
+What does the model get? OpenAI describes an agent loop in which the runtime feeds a tool’s result into a later model request. A command that uses a key and returns `yes` gives the model a status. A tool that includes the key in its returned text or error can give the model the key. A direct `op read` writes the resolved value to standard output by default, so using it as a shell tool result could expose the value immediately. Pasting the value into a prompt puts it there even before a tool runs. [1Password’s resolution options](https://developer.1password.com/docs/cli/secret-references/) · [OpenAI’s walkthrough of the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/)
+
+Logs are another destination. A client configured to write request headers to a debug file could record an authorization header even when the tool replies `yes`. Reading that file back through a tool would create another route into model input. By default, `op run` masks resolved secrets in standard output and standard error. That masking applies to those streams. An application controls what it writes to its own files or sends over the network. [1Password’s output masking](https://developer.1password.com/docs/cli/reference/commands/run/)
+
+## Try it with a paper moon
+
+**1. Make a checker.** In an empty practice folder, save this as `check-marker.sh`. The invented marker `paper-moon` grants access to nothing. Every possible reply is a fixed string.
+
+```sh
+if [ "$LAB_MARK" != "paper-moon" ]; then
+  echo no
+elif [ "$1" = "--show-demo" ]; then
+  echo paper-moon
+else
+  echo yes
+fi
+```
+
+**2. Compare two launches.** Run these from that folder in a local shell. Each checker starts with an empty environment except for the value explicitly supplied.
+
+```sh
+env -i sh check-marker.sh
+env -i LAB_MARK=paper-moon sh check-marker.sh
+```
+
+Expected output, in order, is `no` and `yes`. The second process matched the marker. Its reply contains just three letters.
+
+**3. See the output boundary in Codex.** Open the practice folder in local Codex and ask it to run the second command and report its output. Open the command result to see `yes`. For a visible comparison, ask it to run the command below. The result now contains `paper-moon` because the checker explicitly printed that fixed label. The dummy is also visible in the command you supplied. This exercise tests the tool’s reply.
+
+```sh
+env -i LAB_MARK=paper-moon sh check-marker.sh --show-demo
+```
+
+**4. Optionally try real resolution with the same dummy.** In a disposable 1Password demo vault, create a fresh field containing only `paper-moon`. Copy that field’s secret reference. In a local terminal with 1Password CLI authorized for the demo vault, replace the quoted placeholder below with the demo reference, keeping the quotes. Run from the practice folder.
+
+```sh
+LAB_MARK='op://<demo-vault>/<demo-item>/<demo-field>' op run -- sh check-marker.sh
+```
+
+Expect `yes`. An authorization or reference error means the launcher could not supply the marker. The comparison needs only a match, so leave output masking enabled. The first three steps work without a 1Password account.
 
 ---
 
