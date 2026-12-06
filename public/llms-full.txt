@@ -340,6 +340,35 @@ Go deeper: https://lab.turtleand.com/topics/automation-pipelines/
 
 ---
 
+# Picking up where another tool left off, for beginners
+
+Route: https://lab.turtleand.com/beginners/topics/resumable-workflows/
+
+Based on: https://lab.turtleand.com/topics/resumable-workflows/
+
+The shared note records what is done, what is waiting and who has the next turn. A person or agent with access can read it later and pick up the work.
+
+Why it matters: If you can resume from the note, you can switch tools without explaining the whole job again.
+
+Small safe example: Start a fresh session with access to just the note. Ask what has already been done and who should act next. Check the answer against the work before letting the agent continue.
+
+First moves:
+- Choose one job where you often carry information between two tools.
+- Write down the trigger, the event or time when the agent should check the current state.
+- Give the agent only the access it needs. Have it ask before doing anything outside that scope.
+- Keep a short log of actions and corrections. If a correction repeats, have the agent cite those entries and suggest a change.
+
+Common mistake: Treating a repeated correction as a decision. A proposed change becomes a standing rule only when a person approves it.
+
+Guardrails:
+- Have the agent tell you when a check fails and what it could not verify.
+- A rule changes the instructions the agent reads. Granting extra access takes a separate decision.
+- Try the change on the same job. Keep it only if it cuts rework.
+
+Go deeper: https://lab.turtleand.com/topics/resumable-workflows/
+
+---
+
 # AI-first lifestyle, for beginners
 
 Route: https://lab.turtleand.com/beginners/topics/ai-first-lifestyle/
@@ -1155,6 +1184,35 @@ Guardrails:
 - Hacé visibles los fallos.
 
 Go deeper: https://lab.turtleand.com/es/topics/automation-pipelines/
+
+---
+
+# Cómo retomar el trabajo de otra herramienta, para principiantes
+
+Route: https://lab.turtleand.com/es/beginners/topics/resumable-workflows/
+
+Based on: https://lab.turtleand.com/es/topics/resumable-workflows/
+
+La nota compartida dice qué está hecho, qué queda pendiente y a quién le toca seguir. Una persona o un agente con acceso puede leerla más tarde y retomar la tarea.
+
+Why it matters: Si la nota alcanza para retomar el trabajo, podés cambiar de herramienta sin explicar toda la tarea de nuevo.
+
+Small safe example: Abrí una sesión nueva con acceso solo a la nota. Preguntale qué se hizo y quién tiene que seguir. Compará la respuesta con el trabajo hecho antes de dejar que el agente continúe.
+
+First moves:
+- Elegí una tarea en la que suelas pasar información de una herramienta a otra.
+- Anotá el disparador, es decir, en qué momento o ante qué evento el agente tiene que revisar cómo está la tarea.
+- Dale solo el acceso que necesita. Pedile que te consulte antes de actuar fuera de esos límites.
+- Llevá un registro breve de acciones y correcciones. Si una corrección se repite, pedile al agente que cite esas entradas y proponga un cambio.
+
+Common mistake: Tomar una corrección repetida como una decisión. Un cambio propuesto pasa a ser una regla para futuras tareas solo cuando una persona lo aprueba.
+
+Guardrails:
+- Pedile al agente que te avise si falla una comprobación y que te diga qué quedó sin verificar.
+- Una regla cambia las instrucciones que lee el agente. Darle más acceso requiere otra decisión.
+- Probá el cambio con la misma tarea. Conservalo solo si te ahorra trabajo repetido.
+
+Go deeper: https://lab.turtleand.com/es/topics/resumable-workflows/
 
 ---
 
@@ -3907,6 +3965,40 @@ The goal is not more automation for its own sake. The goal is a calmer, more rel
 
 - [Turtleand Hermes Lab](https://hermes.turtleand.com/)
 - [Hermes Agent documentation](https://hermes-agent.nousresearch.com/docs)
+
+---
+
+# How to hand work from one AI tool to another
+
+Module: Module 2: AI Integration & Orchestration
+
+You already build tools with AI for jobs you do often. Where do you still have to copy a result from one tool to another or explain the same decision twice? Pick one of those handoffs. Name the result the first tool produces and what the next tool needs to finish the job. Connect just those steps.
+
+## Leave a record someone else can pick up
+
+Keep a **shared record** that survives the chat. Write down the goal, what is done, what is waiting, and who should do what next. Update it when the work changes hands. A person or an authorized agent starting a fresh session should be able to read it and continue. The agents can have separate conversations and memories. What they share is the part of the record each has permission to read.
+
+## Decide when the agent should check
+
+A **trigger** is a specific event or scheduled time that tells the agent to look. Give the agent access only to the information and actions this handoff needs. When the trigger fires, have it read the current record and check whether the work still needs doing. The agent can take an allowed action and record the result. If it needs permission, it should ask and wait. If a check fails, it should tell the person responsible what couldn't be verified and leave the item open.
+
+## Decide which corrections should stick
+
+Keep a short **log** of what the agent did, what happened, and what you corrected. When the same correction shows up more than once, the agent can point to the entries and suggest a different default. You decide whether the pattern holds and where it applies. Only after you approve does the suggestion become a **standing rule** that future runs read. Changing a written instruction requires no model retraining. Granting more access takes a separate human decision.
+
+## Try one handoff
+
+Count how often you have to repeat a decision or fix the handoff by hand. Try the shared record for a few runs, then start a fresh session and see if it can find the next step. Test a failed check and an action that needs approval. Did you hear about the failure? Did the agent wait? Try one change at a time. Keep it if it reduces rework and respects those limits. Otherwise, go back to the simpler version. You can practice [resuming from a handoff note](/beginners/topics/resumable-workflows/).
+
+For first-person accounts of session handoffs and permission limits, see [Yang-Cheng Chen’s Personal OS](https://yangchengchen.com/projects/personal-os) and [Phil Gerity’s Working with Hal](https://productbyteblog.substack.com/p/working-with-hal-an-openclaw-experiment).
+
+## A task list and a calendar
+
+Suppose you built a task list and a tool that finds free time on your calendar. Marking a task “ready to schedule” tells the agent to check both. It can read free times and write a suggestion on the task. You handle bookings.
+
+For a 30-minute task, the agent finds an opening at 10 a.m. on Tuesday and writes “Tuesday, 10 to 10:30 a.m., waiting for your decision” on the task. When you return, another session can read the suggestion, check that the slot is still free, and ask if you want to book it. If the calendar check fails, the agent leaves the task open and tells you it couldn't verify a free slot.
+
+Over five tasks, you move three morning suggestions to the afternoon. The agent points to those three corrections in the log and asks, “Should I suggest afternoon slots first for tasks on this list?” Once you approve, it saves that rule for future suggestions. You still book the time yourself.
 
 ---
 

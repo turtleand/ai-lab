@@ -368,6 +368,37 @@ export const beginnerTopics: BeginnerTopic[] = [
     order: 20
   },
   {
+    slug: 'resumable-workflows',
+    technicalSlug: 'resumable-workflows',
+    title: 'Picking up where another tool left off, for beginners',
+    shortTitle: 'Handing work between tools',
+    module: 'Module 2: AI Integration & Orchestration',
+    moduleSlug: 'module-2',
+    moduleTitle: 'Build an AI operating rhythm',
+    summary:
+      'Try passing one recurring job between two tools with a short note that survives the chat.',
+    plainMeaning:
+      'The shared note records what is done, what is waiting and who has the next turn. A person or agent with access can read it later and pick up the work.',
+    whyItMatters:
+      'If you can resume from the note, you can switch tools without explaining the whole job again.',
+    safeExample:
+      'Start a fresh session with access to just the note. Ask what has already been done and who should act next. Check the answer against the work before letting the agent continue.',
+    firstMoves: [
+      'Choose one job where you often carry information between two tools.',
+      'Write down the trigger, the event or time when the agent should check the current state.',
+      'Give the agent only the access it needs. Have it ask before doing anything outside that scope.',
+      'Keep a short log of actions and corrections. If a correction repeats, have the agent cite those entries and suggest a change.'
+    ],
+    commonMistake:
+      'Treating a repeated correction as a decision. A proposed change becomes a standing rule only when a person approves it.',
+    guardrails: [
+      'Have the agent tell you when a check fails and what it could not verify.',
+      'A rule changes the instructions the agent reads. Granting extra access takes a separate decision.',
+      'Try the change on the same job. Keep it only if it cuts rework.'
+    ],
+    order: 20.5
+  },
+  {
     slug: 'ai-first-lifestyle',
     technicalSlug: 'ai-first-lifestyle',
     title: 'AI-first lifestyle, for beginners',
@@ -1228,6 +1259,37 @@ export const beginnerTopicsEs: BeginnerTopic[] = [
       'Hacé visibles los fallos.'
     ],
     order: 20
+  },
+  {
+    slug: 'resumable-workflows',
+    technicalSlug: 'resumable-workflows',
+    title: 'Cómo retomar el trabajo de otra herramienta, para principiantes',
+    shortTitle: 'Pasar el trabajo entre herramientas',
+    module: 'Module 2: AI Integration & Orchestration',
+    moduleSlug: 'module-2',
+    moduleTitle: 'Construir un ritmo operativo con IA',
+    summary:
+      'Probá pasar una tarea que hacés seguido de una herramienta a otra con una nota que puedas consultar después de cerrar el chat.',
+    plainMeaning:
+      'La nota compartida dice qué está hecho, qué queda pendiente y a quién le toca seguir. Una persona o un agente con acceso puede leerla más tarde y retomar la tarea.',
+    whyItMatters:
+      'Si la nota alcanza para retomar el trabajo, podés cambiar de herramienta sin explicar toda la tarea de nuevo.',
+    safeExample:
+      'Abrí una sesión nueva con acceso solo a la nota. Preguntale qué se hizo y quién tiene que seguir. Compará la respuesta con el trabajo hecho antes de dejar que el agente continúe.',
+    firstMoves: [
+      'Elegí una tarea en la que suelas pasar información de una herramienta a otra.',
+      'Anotá el disparador, es decir, en qué momento o ante qué evento el agente tiene que revisar cómo está la tarea.',
+      'Dale solo el acceso que necesita. Pedile que te consulte antes de actuar fuera de esos límites.',
+      'Llevá un registro breve de acciones y correcciones. Si una corrección se repite, pedile al agente que cite esas entradas y proponga un cambio.'
+    ],
+    commonMistake:
+      'Tomar una corrección repetida como una decisión. Un cambio propuesto pasa a ser una regla para futuras tareas solo cuando una persona lo aprueba.',
+    guardrails: [
+      'Pedile al agente que te avise si falla una comprobación y que te diga qué quedó sin verificar.',
+      'Una regla cambia las instrucciones que lee el agente. Darle más acceso requiere otra decisión.',
+      'Probá el cambio con la misma tarea. Conservalo solo si te ahorra trabajo repetido.'
+    ],
+    order: 20.5
   },
   {
     slug: 'ai-first-lifestyle',
