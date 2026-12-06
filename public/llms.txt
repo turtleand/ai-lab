@@ -17,6 +17,7 @@
 - [Voice and multimodal workflows, for beginners](https://lab.turtleand.com/beginners/topics/voice-multimodal-workflows/): How voice, images, screenshots, and audio can make AI more useful when text is not enough.
 - [Human-AI collaboration, for beginners](https://lab.turtleand.com/beginners/topics/human-ai-collaboration-handbook/): A beginner handbook for working with AI as a collaborator while keeping human direction and taste.
 - [Automation pipelines, for beginners](https://lab.turtleand.com/beginners/topics/automation-pipelines/): A beginner way to turn repeated work into checked steps before adding automation.
+- [Picking up where another tool left off, for beginners](https://lab.turtleand.com/beginners/topics/resumable-workflows/): Try passing one recurring job between two tools with a short note that survives the chat.
 - [AI-first lifestyle, for beginners](https://lab.turtleand.com/beginners/topics/ai-first-lifestyle/): How to build daily AI habits that prepare work, clarify thinking, and still leave decisions to the human.
 - [MCP servers, for beginners](https://lab.turtleand.com/beginners/topics/building-mcp-server/): A plain explanation of how an MCP server lets an AI tool read from or act through a controlled interface.
 - [Living institutional memory, for beginners](https://lab.turtleand.com/beginners/topics/living-institutional-memory/): How notes, decisions, lessons, and public artifacts can become a memory system that compounds.
@@ -47,6 +48,7 @@
 - [Voz y workflows multimodales, para principiantes](https://lab.turtleand.com/es/beginners/topics/voice-multimodal-workflows/): Cómo voz, imágenes, capturas y audio pueden hacer más útil la IA cuando el texto no alcanza.
 - [Colaboración humano-IA, para principiantes](https://lab.turtleand.com/es/beginners/topics/human-ai-collaboration-handbook/): Una guía para trabajar con IA como colaboradora manteniendo dirección y criterio humano.
 - [Pipelines de automatización, para principiantes](https://lab.turtleand.com/es/beginners/topics/automation-pipelines/): Una forma principiante de convertir trabajo repetido en pasos revisados antes de automatizar.
+- [Cómo retomar el trabajo de otra herramienta, para principiantes](https://lab.turtleand.com/es/beginners/topics/resumable-workflows/): Probá pasar una tarea que hacés seguido de una herramienta a otra con una nota que puedas consultar después de cerrar el chat.
 - [Estilo de vida AI-first, para principiantes](https://lab.turtleand.com/es/beginners/topics/ai-first-lifestyle/): Cómo construir hábitos diarios con IA que preparan trabajo y aclaran pensamiento sin entregar decisiones.
 - [Servidores MCP, para principiantes](https://lab.turtleand.com/es/beginners/topics/building-mcp-server/): Una explicación simple de cómo un servidor MCP permite que una herramienta de IA lea o actúe mediante una interfaz controlada.
 - [Memoria institucional viva, para principiantes](https://lab.turtleand.com/es/beginners/topics/living-institutional-memory/): Cómo notas, decisiones, lecciones y artefactos públicos pueden convertirse en un sistema de memoria que compone.
@@ -87,6 +89,7 @@
 - [How I built a knowledge-base MCP server for my articles](https://lab.turtleand.com/topics/building-mcp-server): I built an MCP server that exposes 51 articles to any AI client. Two tools, zero config, no API keys. Here's how it works.
 - [Living institutional memory](https://lab.turtleand.com/topics/living-institutional-memory): How organizations can use AI to ensure no knowledge ever degrades and no lesson is ever relearned.
 - [From OpenClaw to Hermes](https://lab.turtleand.com/topics/persistent-agents): Why persistent-agent experiments graduated into a leaner, human-centered Hermes operating layer.
+- [How to hand work from one AI tool to another](https://lab.turtleand.com/topics/resumable-workflows): Try one handoff between tools you built with AI. Give the next tool enough information to continue. Set limits on what it may do on its own.
 
 ### Module 3: Builder Foundations
 - [Context is not memory](https://lab.turtleand.com/topics/context-is-not-memory): Why agents need curated memory, not just bigger context windows.

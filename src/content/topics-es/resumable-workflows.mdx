@@ -1,0 +1,35 @@
+---
+title: 'Cómo pasar el trabajo de una herramienta de IA a otra'
+module: 'Module 2: AI Integration & Orchestration'
+subtopic: 'resumable-workflows'
+summary: 'Probá cómo pasar una tarea entre dos herramientas que armaste con IA. Dale a la segunda los datos que necesita para continuar. Definí qué puede hacer por su cuenta.'
+status: 'done'
+---
+
+Ya usás IA para armar herramientas que te ayudan con tareas habituales. ¿En qué momento todavía tenés que copiar un resultado de una herramienta a otra o explicar dos veces la misma decisión? Elegí uno de esos pases. Identificá qué resultado entrega la primera herramienta y qué necesita la segunda para terminar la tarea. Conectá solo esos dos pasos.
+
+## Dejá por escrito lo necesario para retomar el trabajo
+
+Llevá un **registro compartido** que puedas consultar después de cerrar el chat. Anotá el objetivo, qué está hecho, qué queda pendiente y a quién le toca el próximo paso. Actualizalo cada vez que el trabajo cambie de manos. Una persona o un agente con permiso debería poder abrir una sesión nueva, leer el registro y seguir desde ahí. Cada agente puede tener sus propias conversaciones y su propia memoria. Lo que comparten es la parte del registro que cada uno tiene permiso para leer.
+
+## Decidí cuándo le toca revisar al agente
+
+Un **disparador** es un hecho concreto o un horario acordado que le indica al agente cuándo revisar la tarea. Dale al agente acceso solo a los datos y las acciones que necesita para ese pase. Cuando se active el disparador, el agente tiene que leer el registro actualizado y verificar si la tarea sigue pendiente. Si tiene permiso para dar el próximo paso, puede darlo y anotar el resultado. Si necesita autorización, debe pedirla y esperar. Si falla un chequeo, debe dejar la tarea abierta y avisarle a la persona responsable qué dato no pudo verificar.
+
+## Elegí qué correcciones vale la pena incorporar
+
+Llevá un **historial** breve con lo que hizo el agente, el resultado y tus correcciones. Si la misma corrección aparece varias veces, el agente puede mostrarte esas entradas y proponer qué convendría hacer de ahí en adelante. Vos decidís si hay un patrón y en qué casos se aplica. Recién cuando aprobás la propuesta pasa a ser una **regla** que el agente consulta cada vez que retoma ese trabajo. Cambiar una instrucción escrita no requiere volver a entrenar el modelo. Darle más permisos al agente requiere otra decisión humana.
+
+## Probá un solo pase
+
+Contá cuántas veces tenés que volver a explicar una decisión o intervenir para que la otra herramienta pueda seguir. Usá el registro compartido durante unas cuantas tareas. Después, abrí una sesión nueva y fijate si el agente puede identificar el próximo paso. Probá qué pasa cuando falla un chequeo y cuando una acción requiere aprobación. ¿Te avisó del fallo? ¿Esperó tu permiso? Probá un cambio por vez. Conservalo si te ahorra trabajo repetido y respeta esos límites. Si no, volvé a la versión más sencilla. Podés practicar [cómo retomar una tarea a partir de una nota](/es/beginners/topics/resumable-workflows/).
+
+Para leer relatos en primera persona sobre cómo retomar el trabajo entre sesiones y poner límites a los permisos, consultá [Personal OS, de Yang-Cheng Chen](https://yangchengchen.com/projects/personal-os) y [Working with Hal, de Phil Gerity](https://productbyteblog.substack.com/p/working-with-hal-an-openclaw-experiment).
+
+## Una lista de tareas y un calendario
+
+Supongamos que armaste una lista de tareas y una herramienta que busca horarios libres en tu calendario. Cuando marcás una tarea como «lista para agendar», el agente consulta las dos herramientas. Puede leer los horarios libres y anotar una sugerencia en la tarea. Vos te encargás de reservar el horario.
+
+Para una tarea de media hora, el agente encuentra un espacio el martes a las diez de la mañana y anota «Martes de 10 a 10:30, a la espera de tu decisión». Cuando volvés, el agente puede leer esa sugerencia en otra sesión, comprobar que el horario sigue libre y preguntarte si querés reservarlo. Si falla la consulta al calendario, deja la tarea abierta y te avisa que no pudo verificar la disponibilidad.
+
+De cinco tareas, hay tres en las que cambiás un horario sugerido de la mañana a la tarde. El agente te muestra esas tres correcciones en el historial y pregunta «¿Querés que para las tareas de esta lista sugiera primero horarios de tarde?». Si lo aprobás, guarda la regla para las próximas sugerencias. Vos seguís haciendo las reservas.

@@ -1,0 +1,35 @@
+---
+title: 'How to hand work from one AI tool to another'
+module: 'Module 2: AI Integration & Orchestration'
+subtopic: 'resumable-workflows'
+summary: 'Try one handoff between tools you built with AI. Give the next tool enough information to continue. Set limits on what it may do on its own.'
+status: 'done'
+---
+
+You already build tools with AI for jobs you do often. Where do you still have to copy a result from one tool to another or explain the same decision twice? Pick one of those handoffs. Name the result the first tool produces and what the next tool needs to finish the job. Connect just those steps.
+
+## Leave a record someone else can pick up
+
+Keep a **shared record** that survives the chat. Write down the goal, what is done, what is waiting, and who should do what next. Update it when the work changes hands. A person or an authorized agent starting a fresh session should be able to read it and continue. The agents can have separate conversations and memories. What they share is the part of the record each has permission to read.
+
+## Decide when the agent should check
+
+A **trigger** is a specific event or scheduled time that tells the agent to look. Give the agent access only to the information and actions this handoff needs. When the trigger fires, have it read the current record and check whether the work still needs doing. The agent can take an allowed action and record the result. If it needs permission, it should ask and wait. If a check fails, it should tell the person responsible what couldn't be verified and leave the item open.
+
+## Decide which corrections should stick
+
+Keep a short **log** of what the agent did, what happened, and what you corrected. When the same correction shows up more than once, the agent can point to the entries and suggest a different default. You decide whether the pattern holds and where it applies. Only after you approve does the suggestion become a **standing rule** that future runs read. Changing a written instruction requires no model retraining. Granting more access takes a separate human decision.
+
+## Try one handoff
+
+Count how often you have to repeat a decision or fix the handoff by hand. Try the shared record for a few runs, then start a fresh session and see if it can find the next step. Test a failed check and an action that needs approval. Did you hear about the failure? Did the agent wait? Try one change at a time. Keep it if it reduces rework and respects those limits. Otherwise, go back to the simpler version. You can practice [resuming from a handoff note](/beginners/topics/resumable-workflows/).
+
+For first-person accounts of session handoffs and permission limits, see [Yang-Cheng Chen’s Personal OS](https://yangchengchen.com/projects/personal-os) and [Phil Gerity’s Working with Hal](https://productbyteblog.substack.com/p/working-with-hal-an-openclaw-experiment).
+
+## A task list and a calendar
+
+Suppose you built a task list and a tool that finds free time on your calendar. Marking a task “ready to schedule” tells the agent to check both. It can read free times and write a suggestion on the task. You handle bookings.
+
+For a 30-minute task, the agent finds an opening at 10 a.m. on Tuesday and writes “Tuesday, 10 to 10:30 a.m., waiting for your decision” on the task. When you return, another session can read the suggestion, check that the slot is still free, and ask if you want to book it. If the calendar check fails, the agent leaves the task open and tells you it couldn't verify a free slot.
+
+Over five tasks, you move three morning suggestions to the afternoon. The agent points to those three corrections in the log and asks, “Should I suggest afternoon slots first for tasks on this list?” Once you approve, it saves that rule for future suggestions. You still book the time yourself.
