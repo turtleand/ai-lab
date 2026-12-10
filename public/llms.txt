@@ -9,6 +9,7 @@
 - [Simple AI, for beginners](https://lab.turtleand.com/beginners/topics/simple-ai/): A plain-language doorway into what AI is, what it is not, and how to use it without giving away judgment.
 - [Start safely with AI tools](https://lab.turtleand.com/beginners/topics/start-safely-with-ai/): A beginner safety baseline for using AI tools without giving away private data, judgment, or responsibility.
 - [Access and secrets, for beginners](https://lab.turtleand.com/beginners/topics/access-secrets/): A beginner explanation of API keys, passwords, environment variables, and why secrets should not be pasted into AI tools.
+- [Can a tool use a secret without saying it?](https://lab.turtleand.com/beginners/topics/codex-1password/): Follow a task title from Focus Time to Codex and see why asking for a status can keep a credential out of the reply.
 - [Running AI locally, for beginners](https://lab.turtleand.com/beginners/topics/running-inference-locally/): A plain-language first path for understanding local AI inference before reading the full technical guide.
 - [Agent notifications, for beginners](https://lab.turtleand.com/beginners/topics/agent-notifications/): A beginner guide to why agents should notify humans when work finishes, blocks, or needs approval.
 - [Prompt mastery, for beginners](https://lab.turtleand.com/beginners/topics/prompt-mastery/): A simple path from vague requests to useful prompts with goals, context, constraints, examples, and review.
@@ -40,6 +41,7 @@
 - [IA simple, para principiantes](https://lab.turtleand.com/es/beginners/topics/simple-ai/): Una puerta en lenguaje claro para entender qué es la IA, qué no es y cómo usarla sin entregar el juicio.
 - [Empezar con seguridad con herramientas de IA](https://lab.turtleand.com/es/beginners/topics/start-safely-with-ai/): Una base de seguridad para usar IA sin entregar datos privados, juicio o responsabilidad.
 - [Accesos y secretos, para principiantes](https://lab.turtleand.com/es/beginners/topics/access-secrets/): Una explicación simple de API keys, contraseñas, variables de entorno y por qué no se pegan secretos en herramientas de IA.
+- [¿Puede una herramienta usar un secreto sin decirlo?](https://lab.turtleand.com/es/beginners/topics/codex-1password/): Seguí el título de una tarea desde Focus Time hasta Codex y descubrí cómo pedir una confirmación puede mantener una credencial fuera de la respuesta.
 - [Ejecutar IA localmente, para principiantes](https://lab.turtleand.com/es/beginners/topics/running-inference-locally/): Una primera ruta en lenguaje simple para entender inferencia local antes de leer la guía técnica completa.
 - [Notificaciones de agentes, para principiantes](https://lab.turtleand.com/es/beginners/topics/agent-notifications/): Por qué los agentes deberían avisar cuando terminan, se bloquean o necesitan aprobación humana.
 - [Dominio de prompts, para principiantes](https://lab.turtleand.com/es/beginners/topics/prompt-mastery/): Una ruta simple desde pedidos vagos hacia prompts útiles con objetivo, contexto, límites, ejemplos y revisión.
@@ -68,6 +70,7 @@
 
 ### Module 0: Fast Track Setup
 - [Access & secrets](https://lab.turtleand.com/topics/access-secrets): Configure API keys and secrets securely for model access.
+- [When Codex uses 1Password, who sees the secret?](https://lab.turtleand.com/topics/codex-1password): Follow a task lookup in Focus Time, then use a dummy value to see what a 1Password-backed command can read and what Codex receives.
 - [Safety baseline](https://lab.turtleand.com/topics/safety-baseline): Practical safety for AI infrastructure — firewalls, audits, and access control.
 - [Simple AI](https://lab.turtleand.com/topics/simple-ai): A beginner doorway for understanding what AI is, what it is not, and where to go next inside Turtleand.
 
